@@ -154,6 +154,7 @@ The following videos are a helpful introduction to Claude features for software 
 - Beginner to advanced: https://www.youtube.com/watch?v=ujHXnlSVheI
 - Claude code concepts: https://www.youtube.com/watch?v=ZlDnsf_DOzg
 - Six Claude skills: https://www.youtube.com/watch?v=eRS3CmvrOvA
+- How to find/build skills: https://www.youtube.com/watch?v=cxQLKsktiBA
 
 ---
 
