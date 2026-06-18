@@ -155,7 +155,7 @@ The following videos are a helpful introduction to Claude features for software 
 - Claude code concepts: https://www.youtube.com/watch?v=ZlDnsf_DOzg
 - Six Claude skills: https://www.youtube.com/watch?v=eRS3CmvrOvA
 - How to find/build skills: https://www.youtube.com/watch?v=cxQLKsktiBA
-- *Claude superpowers: https://www.youtube.com/watch?v=4XqVR6xI6Kw&t=447s
+- 👉Claude superpowers: https://www.youtube.com/watch?v=4XqVR6xI6Kw&t=447s
 
 ---
 
