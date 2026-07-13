@@ -1,6 +1,6 @@
 # claude-overlay 0.0.1
 
-A "Claude readiness" overlay for existing repositories. Drop these files into
+A "Claude readiness" overlay for existing repositories. Add these files to
 any project — in any language — to give Claude Code the context it needs to be
 a useful, disciplined collaborator from day one.
 
@@ -19,9 +19,77 @@ Claude Code at the start of every session.
 
 ---
 
+## Installation
+
+### 1. Clone this repository
+
+```
+git clone https://github.com/MazamaScience/claude-overlay.git
+```
+
+### 2. Run the install script
+
+```
+cd claude-overlay
+bash install.sh /path/to/your-repo
+```
+
+The script copies all overlay files into your repository, preserving their
+relative paths. Any existing files that would be overwritten are renamed
+in-place with a `~_OLD` suffix before copying (e.g. `CLAUDE.md~_OLD`). If a
+`~_OLD` backup already exists, a timestamp is appended instead.
+
+### 3. First Session
+
+Open a Claude Code session in your repository and paste the following prompt.
+Claude will read the standardized overlay files, gather context from any `~_OLD`
+backups left by the installer, and fill in the project-specific `TODO` sections.
+
+```
+For this session, we will be adding a "claude overlay" to the current
+repository. This means we will be standardizing our usage of the following
+files:
+
+* CLAUDE.md
+* .claude/CLAUDE_ARCHITECTURE.md
+* .claude/CLAUDE_STYLE_GUIDE.md
+* .claude/settings.json
+* files in .claude/commands/
+
+Earlier versions of some of these files may be found with ~_OLD as part of
+the file name.
+
+Please review the standardized files first:
+
+* CLAUDE.md
+* .claude/CLAUDE_ARCHITECTURE.md
+* .claude/CLAUDE_STYLE_GUIDE.md
+* .claude/settings.json
+
+Then gather information from the ~_OLD files and rewrite the standardized
+project-specific files, filling in TODO sections wherever possible.
+
+Do not modify .claude/CLAUDE_STYLE_GUIDE.md
+
+You may need to review other files in the repository to properly complete
+this task.
+
+When you are done, I will review and make suggestions.
+```
+
+When Claude finishes, review its work, make corrections, and commit the
+overlay files:
+
+```
+git add CLAUDE.md .claude/
+git commit -m "Add Claude Code overlay files"
+```
+
+---
+
 ## File Layout
 
-After setup, your repository will contain:
+After installation, your repository will contain:
 
 ```
 your-repo/
@@ -43,72 +111,9 @@ automatically. Everything else lives under `.claude/`.
 
 ---
 
-## Setup Steps
-
-### 1. Copy the files
-
-```
-cp claude-overlay/CLAUDE.md                      your-repo/CLAUDE.md
-cp claude-overlay/.claude/CLAUDE_ARCHITECTURE.md your-repo/.claude/CLAUDE_ARCHITECTURE.md
-cp claude-overlay/.claude/CLAUDE_STYLE_GUIDE.md  your-repo/.claude/CLAUDE_STYLE_GUIDE.md
-cp claude-overlay/.claude/settings.json          your-repo/.claude/settings.json
-cp -r claude-overlay/.claude/commands/           your-repo/.claude/commands/
-```
-
-Or clone this repo and run the copy commands above, or just copy files manually.
-
-### 2. Fill in the TODOs in CLAUDE.md
-
-Open `CLAUDE.md` and replace every `<!-- TODO -->` block with information about
-your project:
-
-- **Project Overview** — what it does, who uses it, what its goals are
-- **Language and Style** — language version, idioms, doc comment format
-- **Project-Specific Constraints** — data conventions, API stability rules,
-  anything Claude must not change without explicit approval
-- **Build, Test, Document** — the exact commands to run
-
-### 3. Fill in the TODOs in .claude/CLAUDE_ARCHITECTURE.md
-
-This file has two sections: one for human maintainers, one for AI assistants.
-Fill in the architecture, module map, and key design decisions. Claude will
-reference this file when making changes that touch multiple modules.
-
-### 4. Adjust settings.json
-
-The `settings.json` already denies dangerous operations (secrets files,
-destructive `rm` commands, `sudo`). Add `allow` entries for the tools your
-project uses — for example:
-
-- JavaScript/Node: `"Bash(npm run *)"`, `"Bash(node *)"`
-- Python: `"Bash(python *)"`, `"Bash(pytest *)"`, `"Bash(pip *)"`
-- R: `"Bash(Rscript *)"`, `"Bash(R -e *)"`
-
-### 5. Let Claude audit your work
-
-Start a Claude Code session in your repository and run:
-
-```
-/initial-project-review
-```
-
-Claude will read the codebase, compare it to what you wrote in `CLAUDE.md` and
-`CLAUDE_ARCHITECTURE.md`, flag gaps, and suggest improvements. This is also a
-good way to let Claude help you *write* the TODO sections if you prefer to
-start with an empty template.
-
-### 6. Commit the overlay files
-
-```
-git add CLAUDE.md .claude/
-git commit -m "Add Claude Code overlay files"
-```
-
----
-
 ## Slash Commands
 
-After setup, these commands are available in any Claude Code session:
+After installation, these commands are available in any Claude Code session:
 
 | Command | Purpose |
 |---|---|
@@ -139,7 +144,12 @@ priorities. Shared across projects; no project-specific content.
 
 **`.claude/settings.json`** — Permissions. Controls which shell commands Claude
 may run without prompting for approval, and which are always denied (secrets,
-destructive operations).
+destructive operations). Add `allow` entries for your language toolchain — for
+example:
+
+- JavaScript/Node: `"Bash(npm run *)"`, `"Bash(node *)"`
+- Python: `"Bash(python *)"`, `"Bash(pytest *)"`, `"Bash(pip *)"`
+- R: `"Bash(Rscript *)"`, `"Bash(R -e *)"`
 
 **`.claude/commands/`** — Slash commands. Structured prompts that guide Claude
 through specific multi-step tasks. Run them with `/command-name` in the Claude

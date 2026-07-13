@@ -51,4 +51,5 @@ done < <(
 )
 
 echo ""
-echo "Done."
+echo "Done. Next step: open a Claude Code session in your repository and follow"
+echo "the 'First Session' instructions in claude-overlay/README.md."
