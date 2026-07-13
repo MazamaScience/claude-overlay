@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+if [[ $# -ne 1 ]]; then
+  echo "Usage: $(basename "$0") <target-directory>"
+  exit 1
+fi
+
+if [[ ! -d "$1" ]]; then
+  echo "Error: '$1' is not a directory."
+  exit 1
+fi
+
+TARGET="$(cd "$1" && pwd)"
+
+if [[ "$TARGET" == "$SCRIPT_DIR" ]]; then
+  echo "Error: target directory cannot be the overlay directory itself."
+  exit 1
+fi
+
+echo "Installing claude-overlay into: $TARGET"
+echo ""
+
+TIMESTAMP="$(date +%Y%m%d_%H%M%S)"
+
+while IFS= read -r rel; do
+  src="$SCRIPT_DIR/$rel"
+  dst="$TARGET/$rel"
+
+  if [[ -f "$dst" ]]; then
+    old="${dst}~_OLD"
+    if [[ -f "$old" ]]; then
+      old="${dst}~_OLD_${TIMESTAMP}"
+    fi
+    echo "  Backing up: $rel -> $(basename "$old")"
+    mv "$dst" "$old"
+  fi
+
+  mkdir -p "$(dirname "$dst")"
+  echo "  Copying:    $rel"
+  cp "$src" "$dst"
+
+done < <(
+  find "$SCRIPT_DIR" -type f \
+    ! -path "*/.git/*" \
+    \( -name "*.md" ! -name "README.md" -o -name "settings.json" \) \
+  | sed "s|^${SCRIPT_DIR}/||" \
+  | sort
+)
+
+echo ""
+echo "Done."
