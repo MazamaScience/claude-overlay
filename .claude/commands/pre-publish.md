@@ -1,5 +1,5 @@
 ---
-description: Bump version, update changelog, run tests, tag commit, and hand off to developer for push and publish.
+description: Bump version, update changelog, run tests, commit, tag and hand off to developer for push and publish.
 allowed-tools: Read, Edit, Bash
 ---
 
@@ -89,13 +89,13 @@ Run:
 
 If any tests fail, stop and report the failures. Do not proceed.
 
-## Step 7 — Tag and commit
+## Step 7 — Commit and tag
 
 If Steps 5 and 6 both passed, run:
 
 ```
-git tag <new-version>
 git commit -a -m "Bump to <new-version>: <one-line summary of changes>"
+git tag <new-version>
 ```
 
 The commit message summary should be concise (under 72 characters) and describe
