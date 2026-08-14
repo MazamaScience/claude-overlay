@@ -115,13 +115,19 @@ automatically. Everything else lives under `.claude/`.
 
 After installation, these commands are available in any Claude Code session:
 
-| Command | Purpose |
-|---|---|
-| `/initial-project-review` | Full onboarding review — design, risks, improvement suggestions |
-| `/code-review` | Comprehensive code review before a version bump |
-| `/documentation-review` | Review all documentation layers for completeness and consistency |
-| `/wrap-up` | End-of-session checklist — tests, build, docs, git status |
-| `/pre-publish` | Bump version, update changelog, run tests, tag, and hand off |
+| Command | Purpose | Ready after install? |
+|---|---|---|
+| `/initial-project-review` | Full onboarding review — design, risks, improvement suggestions | Yes — generic, no customization needed |
+| `/code-review` | Comprehensive code review before a version bump | No — has TODO sections; fill in during "First Session" |
+| `/documentation-review` | Review all documentation layers for completeness and consistency | No — has TODO sections; fill in during "First Session" |
+| `/wrap-up` | End-of-session checklist — tests, build, docs, git status | No — has TODO sections; fill in during "First Session" |
+| `/pre-publish` | Bump version, update changelog, run tests, tag, and hand off | No — has TODO sections; fill in during "First Session" |
+
+The four commands marked "No" still work if run before customization, but their
+TODO placeholders mean Claude will ask you to fill in project-specific details
+(scope, version file, test command, etc.) on the fly rather than following a
+pre-tailored checklist. Running the "First Session" bootstrap prompt first
+avoids this.
 
 Run any command by typing it in the Claude Code chat. Claude reads the command
 file and follows its instructions.
