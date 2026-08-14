@@ -42,10 +42,12 @@ while IFS= read -r rel; do
   echo "  Copying:    $rel"
   cp "$src" "$dst"
 
+# Only CLAUDE.md at the root and everything under .claude/ is distributable.
+# Anything else at the root (README.md, LICENSE, CHANGELOG.md, .gitignore,
+# etc.) is this repo's own documentation/config and is never installed.
 done < <(
   find "$SCRIPT_DIR" -type f \
-    ! -path "*/.git/*" \
-    \( -name "*.md" ! -name "README.md" -o -name "settings.json" \) \
+    \( -path "$SCRIPT_DIR/CLAUDE.md" -o -path "$SCRIPT_DIR/.claude/*" \) \
   | sed "s|^${SCRIPT_DIR}/||" \
   | sort
 )

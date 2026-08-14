@@ -17,10 +17,20 @@ Review the documentation layers for this project:
         .claude/CLAUDE_ARCHITECTURE.md
      3. **Generated docs** — any HTML documentation generated from inline comments
      4. **Cross-project docs** — .claude/CLAUDE_STYLE_GUIDE.md
+     5. **Skills** — .claude/skills/*/SKILL.md, if any
 -->
 
 ## Checks for Alignment
 
+- **README template drift:** If this project has a `.claude/skills/generating-readme/`
+  skill, compare the top-level `README.md` against its `TEMPLATE.md`. Flag
+  sections that are missing, sections that no longer reflect what the repo
+  actually has, and any leftover placeholder text (bracketed fields, `TODO`
+  markers) that was never filled in. Separately, for any section the skill
+  marks as fixed content rather than repo-specific fact (e.g. Development →
+  Ending a Work Session), flag any deviation from the template's exact
+  wording — being present but reworded is drift too, not just being missing.
+  If this skill isn't present in the project, skip this check.
 - **Function signatures:** Do exported function names, parameters, and return
   shapes in README and CLAUDE.md match the inline documentation in source files?
 - **Breaking changes:** Are breaking changes listed in the changelog also
