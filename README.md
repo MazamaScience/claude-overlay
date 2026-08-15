@@ -1,4 +1,4 @@
-# claude-overlay 0.0.1
+# claude-overlay 0.1.0
 
 A "Claude readiness" overlay for existing repositories. Add these files to
 any project — in any language — to give Claude Code the context it needs to be
@@ -20,6 +20,8 @@ Claude Code at the start of every session.
 ---
 
 ## Installation
+
+Requires `git` and `bash`.
 
 ### 1. Clone this repository
 
@@ -98,12 +100,16 @@ your-repo/
 │   ├── CLAUDE_ARCHITECTURE.md       ← architecture notes (you fill this in)
 │   ├── CLAUDE_STYLE_GUIDE.md        ← working principles (ready to use)
 │   ├── settings.json                ← permissions (add your tool allows)
-│   └── commands/
-│       ├── initial-project-review.md   ← slash command: /initial-project-review
-│       ├── code-review.md              ← slash command: /code-review
-│       ├── documentation-review.md     ← slash command: /documentation-review
-│       ├── wrap-up.md                  ← slash command: /wrap-up
-│       └── pre-publish.md              ← slash command: /pre-publish
+│   ├── commands/
+│   │   ├── initial-project-review.md   ← slash command: /initial-project-review
+│   │   ├── code-review.md              ← slash command: /code-review
+│   │   ├── documentation-review.md     ← slash command: /documentation-review
+│   │   ├── wrap-up.md                  ← slash command: /wrap-up
+│   │   └── pre-publish.md              ← slash command: /pre-publish
+│   └── skills/
+│       └── generating-readme/
+│           ├── SKILL.md                ← skill: generating-readme
+│           └── TEMPLATE.md             ← standardized README template (ready to use)
 ```
 
 `CLAUDE.md` lives at the repository root where Claude Code picks it up
@@ -115,14 +121,20 @@ automatically. Everything else lives under `.claude/`.
 
 After installation, these commands are available in any Claude Code session:
 
-| Command | Purpose |
-|---|---|
-| `/initial-project-review` | Full onboarding review — design, risks, improvement suggestions |
-| `/code-review` | Comprehensive code review before a version bump |
-| `/documentation-review` | Review all documentation layers for completeness and consistency |
-| `/wrap-up` | End-of-session checklist — tests, build, docs, git status |
-| `/pre-publish` | Bump version, update changelog, run tests, tag, and hand off |
-| `/quiz` | Quick test of user's mental model of how the code works |
+| Command | Purpose | Ready after install? |
+|---|---|---|
+| `/initial-project-review` | Full onboarding review — design, risks, improvement suggestions | Yes — generic, no customization needed |
+| `/code-review` | Comprehensive code review before a version bump | No — has TODO sections; fill in during "First Session" |
+| `/documentation-review` | Review all documentation layers for completeness and consistency, including README drift against the `generating-readme` skill template | No — has TODO sections; fill in during "First Session" |
+| `/wrap-up` | End-of-session checklist — tests, build, docs, git status | No — has TODO sections; fill in during "First Session" |
+| `/pre-publish` | Bump version, update changelog, run tests, tag, and hand off | No — has TODO sections; fill in during "First Session" |
+| `/quiz` | Quick test of user's mental model of how the code works  | Yes — generic, no customization needed |
+
+The four commands marked "No" still work if run before customization, but their
+TODO placeholders mean Claude will ask you to fill in project-specific details
+(scope, version file, test command, etc.) on the fly rather than following a
+pre-tailored checklist. Running the "First Session" bootstrap prompt first
+avoids this.
 
 Run any command by typing it in the Claude Code chat. Claude reads the command
 file and follows its instructions.
@@ -155,6 +167,19 @@ example:
 **`.claude/commands/`** — Slash commands. Structured prompts that guide Claude
 through specific multi-step tasks. Run them with `/command-name` in the Claude
 Code chat.
+
+**`.claude/skills/generating-readme/`** — A skill Claude uses when creating or
+updating this project's top-level `README.md`. `TEMPLATE.md` is a generic,
+ready-to-use README structure (component overview, tech stack, getting
+started, development workflow, testing, deployment); `SKILL.md` tells Claude
+how to fill it in from what's actually in this repo, and never to leave
+placeholder text behind. One section — Development → Ending a Work Session —
+is fixed, mandatory content documenting the `/documentation-review` →
+`/wrap-up` → `/pre-publish` workflow; it's reproduced as-is rather than
+filled in from the repo. The `/documentation-review` command checks
+`README.md` against this template for drift. If you maintain a family of
+sibling repos that should share one README shape, this is the file to keep
+in sync across them.
 
 ---
 

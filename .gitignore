@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# Editor
+*.swp
+*.swo
+*~
+
+# Installer backups (should never be committed here; this repo is the source,
+# not an install target)
+*~_OLD
+*~_OLD_*
