@@ -122,6 +122,7 @@ After installation, these commands are available in any Claude Code session:
 | `/documentation-review` | Review all documentation layers for completeness and consistency |
 | `/wrap-up` | End-of-session checklist — tests, build, docs, git status |
 | `/pre-publish` | Bump version, update changelog, run tests, tag, and hand off |
+| `/quiz` | Quick test of user's mental model of how the code works |
 
 Run any command by typing it in the Claude Code chat. Claude reads the command
 file and follows its instructions.
