@@ -43,9 +43,10 @@ in-place with a `~_OLD` suffix before copying (e.g. `CLAUDE.md~_OLD`). If a
 
 ### 3. First Session
 
-Open a Claude Code session in your repository and paste the following prompt.
-Claude will read the standardized overlay files, gather context from any `~_OLD`
-backups left by the installer, and fill in the project-specific `TODO` sections.
+When the install script finishes it prints the prompt below. Open a Claude Code
+session in your repository and paste it (or copy it from here). Claude will
+read the standardized overlay files, gather context from any `~_OLD` backups
+left by the installer, and fill in the project-specific `TODO` sections.
 
 ```
 For this session, we will be adding a "claude overlay" to the current
@@ -107,7 +108,9 @@ your-repo/
 │   │   ├── wrap-up.md                  ← slash command: /wrap-up
 │   │   ├── pre-publish.md              ← slash command: /pre-publish
 │   │   ├── quiz.md                     ← slash command: /quiz
-│   │   └── diataxis-docs.md            ← slash command: /diataxis-docs
+│   │   ├── diataxis-docs.md            ← slash command: /diataxis-docs
+│   │   ├── data-flow-review.md         ← slash command: /data-flow-review
+│   │   └── data-flow-check.md          ← slash command: /data-flow-check
 │   └── skills/
 │       └── generating-readme/
 │           ├── SKILL.md                ← skill: generating-readme
@@ -132,6 +135,8 @@ After installation, these commands are available in any Claude Code session:
 | `/pre-publish` | Bump version, update changelog, run tests, tag, and hand off | No — has TODO sections; fill in during "First Session" |
 | `/quiz` | Quick test of user's mental model of how the code works  | Yes — generic, no customization needed |
 | `/diataxis-docs` | Interactively create or improve one file in `docs/` using the Diátaxis framework | Yes — generic, no customization needed |
+| `/data-flow-review` | Document this repository's data flows, products, endpoints, and dependencies | Yes — generic, no customization needed |
+| `/data-flow-check` | Validate `DATA_FLOW.md` against the repository and correct material gaps | Yes — generic, no customization needed |
 
 The four commands marked "No" still work if run before customization, but their
 TODO placeholders mean Claude will ask you to fill in project-specific details

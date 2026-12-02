@@ -10,8 +10,15 @@ All notable changes to this project are documented here.
 - Added `/diataxis-docs` slash command — an interactive session for creating
   or improving one file in `docs/` using the Diátaxis documentation framework
   (tutorial, how-to guide, reference, or explanation).
-- Filled in `CLAUDE.md` with project-specific content for `claude-overlay`
-  itself, replacing the empty TODO template sections.
+- Added `/data-flow-review` and `/data-flow-check` slash commands — document a
+  repository's data flows, products, endpoints, and dependencies in
+  `DATA_FLOW.md`, then validate that document against the repository.
+- `install.sh` now prints the first-session Claude prompt directly after
+  completion, so it no longer needs to be copied from `README.md`.
+- Filled in the root `CLAUDE.md` with project-specific content for
+  `claude-overlay` itself. The blank, TODO-filled project-guide template now
+  lives at `template/CLAUDE.md`, and `install.sh` installs that as `CLAUDE.md`
+  in target repos, so the distributed template is unchanged.
 
 ## 0.1.0 — 2026-08-13
 

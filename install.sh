@@ -25,8 +25,8 @@ echo ""
 
 TIMESTAMP="$(date +%Y%m%d_%H%M%S)"
 
-while IFS= read -r rel; do
-  src="$SCRIPT_DIR/$rel"
+while IFS='|' read -r srcrel rel; do
+  src="$SCRIPT_DIR/$srcrel"
   dst="$TARGET/$rel"
 
   if [[ -f "$dst" ]]; then
@@ -42,20 +42,26 @@ while IFS= read -r rel; do
   echo "  Copying:    $rel"
   cp "$src" "$dst"
 
-# Only CLAUDE.md at the root and everything under .claude/ is distributable.
+# Distributable files, emitted as "source|destination" (both relative):
+#   - template/CLAUDE.md is installed as CLAUDE.md at the target root. The
+#     root CLAUDE.md of this repo is its own project guide and is never installed.
+#   - everything under .claude/ is installed at the same relative path.
 # Anything else at the root (README.md, LICENSE, CHANGELOG.md, .gitignore,
 # etc.) is this repo's own documentation/config and is never installed.
 done < <(
-  find "$SCRIPT_DIR" -type f \
-    \( -path "$SCRIPT_DIR/CLAUDE.md" -o -path "$SCRIPT_DIR/.claude/*" \) \
-  | sed "s|^${SCRIPT_DIR}/||" \
-  | sort
+  {
+    echo "template/CLAUDE.md|CLAUDE.md"
+    find "$SCRIPT_DIR/.claude" -type f \
+      | sed "s|^${SCRIPT_DIR}/||" \
+      | sort \
+      | while IFS= read -r f; do echo "$f|$f"; done
+  }
 )
 
 echo ""
 echo "Done. Open a Claude Code session in your repository and paste this prompt:"
 echo ""
-echo ""
+# NOTE: keep this prompt identical to the one in README.md ("First Session").
 cat << 'EOF'
 For this session, we will be adding a "claude overlay" to the current
 repository. This means we will be standardizing our usage of the following

@@ -23,7 +23,8 @@ and an installer script.
 
 The overlay provides:
 
-- `CLAUDE.md` — a project-guide template the developer fills in once.
+- `template/CLAUDE.md` — a project-guide template, installed as `CLAUDE.md`,
+  that the developer fills in once.
 - `.claude/CLAUDE_ARCHITECTURE.md` — an architecture-notes template (FOR
   HUMANS / FOR AI dual-audience structure).
 - `.claude/CLAUDE_STYLE_GUIDE.md` — portable, tech-stack-independent working
@@ -31,7 +32,7 @@ The overlay provides:
 - `.claude/settings.json` — permission rules (allow/deny) for Claude Code's
   tool calls, with a universal deny list for secrets and destructive commands.
 - `.claude/commands/` — slash commands that guide Claude through recurring
-  tasks (review, wrap-up, publish, documentation, quiz).
+  tasks (review, wrap-up, publish, documentation, quiz, data-flow, Diátaxis docs).
 - `.claude/skills/` — skills that govern how Claude handles specific tasks
   (e.g. `generating-readme` for consistent README generation).
 - `install.sh` — a Bash script that copies the overlay into a target repo,
@@ -63,10 +64,30 @@ There is no build toolchain, no package manager, and no compiled artifacts.
 
 ### Install Scope
 
-`install.sh` must copy **only** `CLAUDE.md` (at the repo root) and everything
-under `.claude/`. It must never copy other root-level files (`README.md`,
-`LICENSE`, `CHANGELOG.md`, `.gitignore`, `install.sh` itself). The `find`
-expression that drives the copy loop is the enforcement point — keep it scoped.
+`install.sh` must copy **only** `template/CLAUDE.md` (installed as `CLAUDE.md`
+at the target root) and everything under `.claude/`. It must never copy other
+root-level files (`README.md`, `LICENSE`, `CHANGELOG.md`, `.gitignore`,
+`install.sh` itself) — and never this repo's own root `CLAUDE.md`, which is the
+project guide for `claude-overlay` itself.
+
+`template/CLAUDE.md` is the blank, TODO-filled project-guide template that
+users receive. Edit it to change what gets installed; edit the root `CLAUDE.md`
+to change guidance for working on this repo. The `echo`/`find` block that
+drives the copy loop is the enforcement point — keep it scoped.
+
+### First-Session Prompt Lives in Two Places
+
+The prompt users paste into their first Claude session appears both in
+`README.md` ("First Session") and as the heredoc printed at the end of
+`install.sh`. Change them together so they stay identical.
+
+### README Intentionally Differs from the generating-readme Template
+
+This repo ships `.claude/skills/generating-readme/`, but its own `README.md`
+is a distribution guide (what the overlay is, how to install it, what each
+file does), not a service README. It deliberately omits the template's System
+Overview, Tech Stack, Getting Started, Development, Testing, and Deployment
+sections. `/documentation-review` should not flag that as drift.
 
 ### CLAUDE_STYLE_GUIDE.md Is Portable
 
@@ -103,7 +124,9 @@ verify:
 - copied files land at the correct relative paths
 - existing files are backed up as `~_OLD`
 - a second run on the same target produces `~_OLD_<timestamp>` backups
-- root-level files other than `CLAUDE.md` are not copied
+- the first-session prompt is printed after `Done.`
+- `CLAUDE.md` in the target matches `template/CLAUDE.md`, and this repo's root
+  `CLAUDE.md` and other root-level files are not copied
 
 ```bash
 mkdir /tmp/test-target
