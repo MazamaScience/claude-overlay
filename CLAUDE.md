@@ -1,7 +1,7 @@
 # CLAUDE.md
 
-AI-oriented project guide for `<!-- TODO: project name -->`. Read this first,
-then consult the two companion documents as needed:
+AI-oriented project guide for `claude-overlay`. Read this first, then consult
+the two companion documents as needed:
 
 - **`.claude/CLAUDE_ARCHITECTURE.md`** — architecture, module map, call graph,
   public API contract, and design rationale.
@@ -16,91 +16,109 @@ details *how this project works*; the style guide governs *how we write code*.
 
 ## Project Overview
 
-<!-- TODO: Replace this section with a description of your project.
-     Cover:
-     - What does this project do? What problem does it solve?
-     - Who are the primary users or consumers?
-     - What are the primary goals? (e.g., correctness, reliability, performance,
-       maintainability, simplicity)
-     - Is this a library, a service, an application, a CLI tool?
-     - Is it published/distributed? Where?
-     - What is the current maturity level? (early development, stable, maintenance mode)
--->
+`claude-overlay` is a "Claude readiness" file set that developers copy into
+existing repositories to give Claude Code stable, explicit project context from
+day one. It is not a library or service — it is a collection of template files
+and an installer script.
+
+The overlay provides:
+
+- `CLAUDE.md` — a project-guide template the developer fills in once.
+- `.claude/CLAUDE_ARCHITECTURE.md` — an architecture-notes template (FOR
+  HUMANS / FOR AI dual-audience structure).
+- `.claude/CLAUDE_STYLE_GUIDE.md` — portable, tech-stack-independent working
+  principles; shared across projects, never edited per-project.
+- `.claude/settings.json` — permission rules (allow/deny) for Claude Code's
+  tool calls, with a universal deny list for secrets and destructive commands.
+- `.claude/commands/` — slash commands that guide Claude through recurring
+  tasks (review, wrap-up, publish, documentation, quiz).
+- `.claude/skills/` — skills that govern how Claude handles specific tasks
+  (e.g. `generating-readme` for consistent README generation).
+- `install.sh` — a Bash script that copies the overlay into a target repo,
+  backing up any existing files as `~_OLD` first.
+
+Primary users are developers who are new to Claude Code and have existing
+repositories to maintain.
+
+Primary goals: ease of adoption, language-agnostic templates, consistent
+structure across projects.
 
 ---
 
 ## Language and Style
 
-<!-- TODO: Replace this section with the language and style conventions for
-     your project. Examples:
+- **Bash** — `install.sh` only. Must remain compatible with bash 3.2+ (the
+  version macOS ships). Use `while IFS= read -r` loops rather than `mapfile`.
+- **Markdown** — all documentation files (`CLAUDE.md`, `CLAUDE_ARCHITECTURE.md`,
+  `CLAUDE_STYLE_GUIDE.md`, commands, skills, README, CHANGELOG). Prefer clear
+  prose over clever formatting.
+- **JSON** — `settings.json` only. Must be strict JSON — no comments, no
+  trailing commas. Claude Code does not support JSON5 or JSONC.
 
-     For JavaScript:
-     - Use modern ES6+ syntax.
-     - Prefer async/await over promise chains.
-     - Public functions carry JSDoc with @param, @returns, and @example blocks.
-
-     For Python:
-     - Target Python 3.10+.
-     - Follow PEP 8. Use type hints on all public functions.
-     - Public functions carry Google-style docstrings.
-
-     For R:
-     - Target R 4.x.
-     - Follow the tidyverse style guide.
-     - Public functions carry roxygen2 documentation.
-
-     Keep it brief — cover only what Claude needs to know to write idiomatic
-     code for this project.
--->
+There is no build toolchain, no package manager, and no compiled artifacts.
 
 ---
 
 ## Project-Specific Constraints
 
-<!-- TODO: Replace this section with constraints Claude must respect.
-     The goal is to prevent Claude from making well-intentioned changes that
-     are actually wrong for this project.
+### Install Scope
 
-     Common subsections to consider:
+`install.sh` must copy **only** `CLAUDE.md` (at the repo root) and everything
+under `.claude/`. It must never copy other root-level files (`README.md`,
+`LICENSE`, `CHANGELOG.md`, `.gitignore`, `install.sh` itself). The `find`
+expression that drives the copy loop is the enforcement point — keep it scoped.
 
-     ### Data Conventions
-     Document foundational assumptions about data formats, types, missing values,
-     units, and ordering. If these are relied upon by all functions and downstream
-     consumers, say so explicitly.
+### CLAUDE_STYLE_GUIDE.md Is Portable
 
-     ### Public API and Compatibility
-     If this project is a library or published package, list what is considered
-     a public contract (function names, signatures, return shapes, units). State
-     that changes to these require deliberate versioning and changelog entries.
+`.claude/CLAUDE_STYLE_GUIDE.md` is shared across projects unchanged. Never add
+project-specific content to it. Project-specific conventions belong in `CLAUDE.md`.
 
-     ### Key Dependencies
-     List runtime dependencies that must not be added to or replaced without
-     discussion. Explain why they exist.
+### Commands Must Stay Language-Agnostic
 
-     ### Domain-Specific Rules
-     Any rules Claude should never violate without explicit approval — e.g.,
-     "do not change the database schema without a migration", "do not modify
-     generated files in dist/", "do not alter the wire format of the API".
--->
+Slash commands under `.claude/commands/` must not embed language- or
+toolchain-specific details except inside clearly marked `<!-- TODO -->` sections.
+The goal is that a developer copying the overlay into any kind of repo gets
+useful commands immediately, with TODOs guiding them to fill in what's specific
+to their project.
+
+### Backup Naming Convention
+
+The `~_OLD` and `~_OLD_<timestamp>` backup suffixes used by `install.sh` must
+stay consistent with the `.gitignore` patterns (`*~_OLD`, `*~_OLD_*`). Both
+must be updated together if the convention changes.
+
+### settings.json Must Be Valid JSON
+
+No comments, no trailing commas. Validate with `python3 -m json.tool
+.claude/settings.json` before committing changes.
 
 ---
 
 ## Build, Test, and Document
 
-<!-- TODO: Replace with the exact commands to build, test, and generate docs.
-     Example:
+There is no build step. All files are plain text.
 
-     - `npm run build`  — compile/bundle source
-     - `npm test`       — run the test suite
-     - `npm run docs`   — generate API documentation
+**Manual testing** — run `install.sh` against a scratch target directory and
+verify:
+- copied files land at the correct relative paths
+- existing files are backed up as `~_OLD`
+- a second run on the same target produces `~_OLD_<timestamp>` backups
+- root-level files other than `CLAUDE.md` are not copied
 
-     Or for Python:
-     - `pytest`         — run tests
-     - `sphinx-build`   — build docs
+```bash
+mkdir /tmp/test-target
+bash install.sh /tmp/test-target
+```
 
-     State where build artifacts live and whether they should be committed.
-     State whether new behavior requires new tests.
--->
+**Validate `settings.json`:**
+
+```bash
+python3 -m json.tool .claude/settings.json
+```
+
+**Documentation** — `README.md` is the primary user-facing doc; `CHANGELOG.md`
+tracks version history. Before tagging a release, bump the version in
+`README.md`'s title line and add a `CHANGELOG.md` entry.
 
 ---
 

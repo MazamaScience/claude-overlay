@@ -53,5 +53,37 @@ done < <(
 )
 
 echo ""
-echo "Done. Next step: open a Claude Code session in your repository and follow"
-echo "the 'First Session' instructions in claude-overlay/README.md."
+echo "Done. Open a Claude Code session in your repository and paste this prompt:"
+echo ""
+echo ""
+cat << 'EOF'
+For this session, we will be adding a "claude overlay" to the current
+repository. This means we will be standardizing our usage of the following
+files:
+
+* CLAUDE.md
+* .claude/CLAUDE_ARCHITECTURE.md
+* .claude/CLAUDE_STYLE_GUIDE.md
+* .claude/settings.json
+* files in .claude/commands/
+
+Earlier versions of some of these files may be found with ~_OLD as part of
+the file name.
+
+Please review the standardized files first:
+
+* CLAUDE.md
+* .claude/CLAUDE_ARCHITECTURE.md
+* .claude/CLAUDE_STYLE_GUIDE.md
+* .claude/settings.json
+
+Then gather information from the ~_OLD files and rewrite the standardized
+project-specific files, filling in TODO sections wherever possible.
+
+Do not modify .claude/CLAUDE_STYLE_GUIDE.md
+
+You may need to review other files in the repository to properly complete
+this task.
+
+When you are done, I will review and make suggestions.
+EOF

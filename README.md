@@ -105,7 +105,9 @@ your-repo/
 │   │   ├── code-review.md              ← slash command: /code-review
 │   │   ├── documentation-review.md     ← slash command: /documentation-review
 │   │   ├── wrap-up.md                  ← slash command: /wrap-up
-│   │   └── pre-publish.md              ← slash command: /pre-publish
+│   │   ├── pre-publish.md              ← slash command: /pre-publish
+│   │   ├── quiz.md                     ← slash command: /quiz
+│   │   └── diataxis-docs.md            ← slash command: /diataxis-docs
 │   └── skills/
 │       └── generating-readme/
 │           ├── SKILL.md                ← skill: generating-readme
@@ -129,6 +131,7 @@ After installation, these commands are available in any Claude Code session:
 | `/wrap-up` | End-of-session checklist — tests, build, docs, git status | No — has TODO sections; fill in during "First Session" |
 | `/pre-publish` | Bump version, update changelog, run tests, tag, and hand off | No — has TODO sections; fill in during "First Session" |
 | `/quiz` | Quick test of user's mental model of how the code works  | Yes — generic, no customization needed |
+| `/diataxis-docs` | Interactively create or improve one file in `docs/` using the Diátaxis framework | Yes — generic, no customization needed |
 
 The four commands marked "No" still work if run before customization, but their
 TODO placeholders mean Claude will ask you to fill in project-specific details
